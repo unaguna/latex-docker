@@ -1,0 +1,64 @@
+{
+  "name": "LaTeX",
+  "dockerComposeFile": [
+    "./docker-compose.yml"
+  ],
+  "service": "texlive",
+  "workspaceFolder": "/workspace",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "james-yu.latex-workshop"
+      ],
+      "settings": {
+        "files.eol": "\n",
+        "editor.formatOnSave": true,
+        "files.associations": {
+          "*.tex": "latex"
+        },
+        "latex-workshop.latex.autoClean.run": "onBuilt",
+        "latex-workshop.latex.clean.subfolder.enabled": true,
+        "latex-workshop.latex.tools": [
+          {
+            "name": "latexmk",
+            "command": "latexmk"
+          },
+          {
+            "name": "latexmk-uplatex",
+            "command": "latexmk",
+            "args": [
+              "-e",
+              "$latex=uplatex",
+              "-e",
+              "$bibtex=biber",
+              "-e",
+              "$dvipdf='dvipdfmx %O -o %D %S'",
+              "-e",
+              "$pdf_mode=3", // uplatex → dvipdfmx でPDF化
+              "-synctex=1",
+              "-interaction=nonstopmode",
+              "-file-line-error",
+              "%DOC%"
+            ]
+          }
+        ],
+        "latex-workshop.latex.recipes": [
+          {
+            "name": "default",
+            "tools": [
+              "latexmk"
+            ]
+          },
+          {
+            "name": "uplatex -> dvipdfmx",
+            "tools": [
+              "latexmk-uplatex"
+            ]
+          }
+        ],
+        "latex-workshop.latex.recipe.default": "default",
+        "latex-workshop.formatting.latex": "latexindent"
+      }
+    }
+  }
+}

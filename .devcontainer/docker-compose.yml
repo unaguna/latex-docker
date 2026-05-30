@@ -1,0 +1,13 @@
+version: '3'
+services:
+  texlive:
+    build: .
+    image: ${HOST_NAME}/${SERVICE_NAME}:${VERSION}
+    tty: true
+    stdin_open: true
+    command: /bin/bash
+    volumes:
+      - ..:${WORKSPACE}
+      - ./latexmkrc:/home/texlive/.latexmkrc
+    env_file:
+      - .env
