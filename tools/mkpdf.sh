@@ -5,7 +5,8 @@ readonly TOOL_DIR="$SCRIPT_DIR"
 readonly WORKSPACE_DIR=$(dirname "$TOOL_DIR")
 
 readonly SRC_DIR="${WORKSPACE_DIR}/src"
-readonly DIST_DIR="${WORKSPACE_DIR}/dist"
+readonly DIST_ROOT_DIR="${WORKSPACE_DIR}/dist"
+readonly DIST_DIR="${DIST_ROOT_DIR}/pdf"
 
 readonly tmp_dir=$(mktemp --directory -t texlive.XXXXXXXXX)
 if [ ! -d "$tmp_dir" ]; then
@@ -14,12 +15,13 @@ if [ ! -d "$tmp_dir" ]; then
 fi
 
 # delete previous files
-"$TOOL_DIR/clear.sh"
+rm -Rf "${DIST_DIR}"
 
 latexmk "-outdir=${tmp_dir}" "${SRC_DIR}/"*.tex
 exit_code_latexmk=$?
 readonly exit_code_latexmk
 
+mkdir "${DIST_DIR}"
 cp -v -t "$DIST_DIR" "${tmp_dir}"/*.pdf
 
 # delete tempdir if latexmk succeeded
