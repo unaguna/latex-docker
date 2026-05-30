@@ -20,7 +20,7 @@ latexmk "-outdir=${tmp_dir}" "${SRC_DIR}/"*.tex
 exit_code_latexmk=$?
 readonly exit_code_latexmk
 
-cp -t "$DIST_DIR" "${tmp_dir}"/*.pdf
+cp -v -t "$DIST_DIR" "${tmp_dir}"/*.pdf
 
 # delete tempdir if latexmk succeeded
 if [ $exit_code_latexmk -eq 0 ]; then
