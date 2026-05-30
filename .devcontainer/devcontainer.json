@@ -21,7 +21,11 @@
         "latex-workshop.latex.tools": [
           {
             "name": "latexmk",
-            "command": "latexmk"
+            "command": "latexmk",
+            "args": [
+              "-outdir=/workspace/dist/latexmk",
+              "%DOC%"
+            ]
           },
           {
             "name": "latexmk-uplatex",
@@ -38,6 +42,7 @@
               "-synctex=1",
               "-interaction=nonstopmode",
               "-file-line-error",
+              "-outdir=/workspace/dist/latexmk",
               "%DOC%"
             ]
           }
