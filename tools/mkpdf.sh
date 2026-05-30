@@ -1,0 +1,28 @@
+#!/bin/bash
+
+readonly SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+readonly TOOL_DIR="$SCRIPT_DIR"
+readonly WORKSPACE_DIR=$(dirname "$TOOL_DIR")
+
+readonly SRC_DIR="${WORKSPACE_DIR}/src"
+readonly DIST_DIR="${WORKSPACE_DIR}/dist"
+
+readonly tmp_dir=$(mktemp --directory -t texlive.XXXXXXXXX)
+if [ ! -d "$tmp_dir" ]; then
+    echo failed to create a temporary directory 1>&2
+    exit 1
+fi
+
+# delete previous files
+"$TOOL_DIR/clear.sh"
+
+latexmk "-outdir=${tmp_dir}" "${SRC_DIR}/"*.tex
+exit_code_latexmk=$?
+readonly exit_code_latexmk
+
+cp -t "$DIST_DIR" "${tmp_dir}"/*.pdf
+
+# delete tempdir if latexmk succeeded
+if [ $exit_code_latexmk -eq 0 ]; then
+    rm -Rf "$tmp_dir"
+fi

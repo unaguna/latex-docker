@@ -1,0 +1,2 @@
+PATH="$PATH:/workspace/tools"
+export PATH
