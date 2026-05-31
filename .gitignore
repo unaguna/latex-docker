@@ -25,3 +25,6 @@
 *.synctex.gz(busy)
 *.nav
 *.vrb
+
+/dist/*
+!/dist/.gitkeep
