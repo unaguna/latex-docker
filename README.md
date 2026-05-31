@@ -31,4 +31,4 @@
     Mike Johnson 30
     ```
 
-3. `renderpdf.sh --values <2のファイルパス> <1のファイルパス>` を実行すると、`dist/pdf/` 内にPDFファイルが生成される。
+3. `renderpdf.sh --values=<2のファイルパス> <1のファイルパス>` を実行すると、`dist/pdf/` 内にPDFファイルが生成される。
